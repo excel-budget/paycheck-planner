@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paycheck Planner – Free Paycheck Budget Calculator</title>
+  <meta name="description" content="Plan your money between paydays with a free paycheck budget calculator. Add income, bills, essentials and savings to see what you can safely set aside.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://excel-budget.github.io/paycheck-planner/">
+  <meta property="og:title" content="Paycheck Planner – Free Paycheck Budget Calculator">
+  <meta property="og:description" content="A simple free tool to plan your budget between paydays.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"Paycheck Planner",
+    "applicationCategory":"FinanceApplication",
+    "operatingSystem":"Any",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+    "description":"A free paycheck budget calculator for planning spending between paydays."
+  }
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">P</span><span>Paycheck<span class="brand-light">Planner</span></span></a>
+  <nav aria-label="Main navigation">
+    <a href="#calculator">Calculator</a><a href="#how-it-works">How it works</a><a href="guides.html">Budget guides</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">FREE PAYCHECK BUDGET CALCULATOR</span>
+      <h1>Make your paycheck<br><span>work between paydays.</span></h1>
+      <p>Know what needs to be paid, what you can save, and how much is left for everyday spending — before the next payday arrives.</p>
+      <a class="primary-link" href="#calculator">Plan my paycheck <span aria-hidden="true">→</span></a>
+      <div class="trust-row"><span>✓ No account needed</span><span>✓ Free to use</span><span>✓ Your data stays in this browser</span></div>
+    </div>
+    <div class="hero-art" aria-label="Illustration of a paycheck budget summary">
+      <div class="floating-tag">Your money, with a plan</div>
+      <div class="preview-card">
+        <div class="preview-top"><span>PAYCHECK OVERVIEW</span><span class="live-dot">●</span></div>
+        <div class="preview-amount">$2,400.00</div><div class="preview-sub">Example take-home pay</div>
+        <div class="preview-bar"><i></i><i></i><i></i></div>
+        <div class="preview-line"><span><b class="dot mint"></b> Bills & essentials</span><b>$1,450</b></div>
+        <div class="preview-line"><span><b class="dot blue"></b> Savings</span><b>$300</b></div>
+        <div class="preview-line"><span><b class="dot gold"></b> Flexible spending</span><b>$650</b></div>
+        <div class="preview-footer">A clearer plan starts here.</div>
+      </div>
+      <div class="decor decor-one"></div><div class="decor decor-two"></div>
+    </div>
+  </section>
+
+  <section class="tool-section" id="calculator">
+    <div class="section-heading">
+      <span class="eyebrow">YOUR PAYDAY PLAN</span>
+      <h2>Build your paycheck budget</h2>
+      <p>Use your take-home pay — the amount you receive after deductions.</p>
+    </div>
+    <div class="calculator-layout">
+      <form class="input-panel" id="budget-form">
+        <div class="form-heading"><div><span class="step">01</span><h3>Paycheck details</h3></div><span class="small-muted">Your income</span></div>
+        <label for="currency">Currency</label>
+        <select id="currency"><option value="USD">US Dollar (USD)</option><option value="GBP">British Pound (GBP)</option><option value="EUR">Euro (EUR)</option><option value="CAD">Canadian Dollar (CAD)</option><option value="AUD">Australian Dollar (AUD)</option></select>
+        <div class="field-grid">
+          <div><label for="income">Take-home pay</label><div class="input-with-prefix"><span id="currency-symbol">$</span><input id="income" type="number" min="0" step="0.01" value="2400" required></div></div>
+          <div><label for="frequency">Pay frequency</label><select id="frequency"><option value="weekly">Weekly</option><option value="biweekly" selected>Every 2 weeks</option><option value="semimonthly">Twice a month</option><option value="monthly">Monthly</option></select></div>
+        </div>
+        <div class="form-heading spaced"><div><span class="step">02</span><h3>Money to set aside</h3></div><span class="small-muted">This pay period</span></div>
+        <div class="field-grid">
+          <div><label for="bills">Bills & regular payments</label><div class="input-with-prefix"><span class="prefix-symbol">$</span><input id="bills" type="number" min="0" step="0.01" value="850"></div></div>
+          <div><label for="essentials">Food, transport & essentials</label><div class="input-with-prefix"><span class="prefix-symbol">$</span><input id="essentials" type="number" min="0" step="0.01" value="600"></div></div>
+          <div><label for="savings">Savings goal</label><div class="input-with-prefix"><span class="prefix-symbol">$</span><input id="savings" type="number" min="0" step="0.01" value="300"></div></div>
+          <div><label for="other">Other planned costs</label><div class="input-with-prefix"><span class="prefix-symbol">$</span><input id="other" type="number" min="0" step="0.01" value="100"></div></div>
+        </div>
+        <div class="field-grid optional-row">
+          <div><label for="payday">Next payday <span class="optional">(optional)</span></label><input id="payday" type="date"></div>
+          <div><label for="days">Days until payday <span class="optional">(optional)</span></label><input id="days" type="number" min="1" max="90" placeholder="e.g. 14"></div>
+        </div>
+        <div class="form-actions"><button type="submit" class="calculate-btn">Calculate my plan <span>→</span></button><button type="button" id="reset" class="reset-btn">Reset</button></div>
+        <p class="privacy-note"><span>🔒</span> Your entries are saved only in this browser. Do not enter bank login details or sensitive account information.</p>
+      </form>
+
+      <aside class="result-panel" aria-live="polite">
+        <div class="result-top"><span class="eyebrow">YOUR PAYCHECK SNAPSHOT</span><span class="result-icon">↗</span></div>
+        <div class="result-label">Available after planned costs</div>
+        <div class="result-total" id="leftover">$550.00</div>
+        <div class="result-status" id="status">You have money left to plan.</div>
+        <div class="allocation">
+          <div class="allocation-head"><b>Where your paycheck goes</b><span id="allocated-percent">77%</span></div>
+          <div class="stacked-bar" id="stacked-bar"><span class="bar-bills"></span><span class="bar-essentials"></span><span class="bar-savings"></span><span class="bar-other"></span></div>
+          <div class="legend">
+            <div><i class="legend-dot mint"></i><span>Bills</span><b id="out-bills">$850</b></div>
+            <div><i class="legend-dot blue"></i><span>Essentials</span><b id="out-essentials">$600</b></div>
+            <div><i class="legend-dot violet"></i><span>Savings</span><b id="out-savings">$300</b></div>
+            <div><i class="legend-dot gold"></i><span>Other</span><b id="out-other">$100</b></div>
+          </div>
+        </div>
+        <div class="daily-card"><div><span class="daily-label">Flexible money per day</span><small id="days-caption">Based on 14 days until payday</small></div><b id="daily">$39.29</b></div>
+        <div class="result-tip" id="tip"><b>Small tip</b><span>Give your remaining money a purpose — even a small buffer can help with surprises.</span></div>
+        <button class="share-btn" id="download" type="button">Download my budget summary ↓</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="how-section" id="how-it-works">
+    <div class="section-heading"><span class="eyebrow">SIMPLE BY DESIGN</span><h2>A plan in three steps</h2><p>No complicated spreadsheets or financial jargon.</p></div>
+    <div class="steps-grid">
+      <article class="step-card"><span>01</span><h3>Enter your pay</h3><p>Add your take-home pay and choose how often you get paid.</p></article>
+      <article class="step-card"><span>02</span><h3>Plan your costs</h3><p>Set aside money for bills, essentials, savings and other expenses.</p></article>
+      <article class="step-card"><span>03</span><h3>See what remains</h3><p>Review your flexible spending amount and daily spending guide.</p></article>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="content-copy"><span class="eyebrow">A MORE USEFUL BUDGET</span><h2>Why budget by paycheck?</h2><p>A monthly budget can feel too broad when your income arrives weekly or every two weeks. A paycheck budget connects your plan to the money that has actually arrived.</p><p>Start with your take-home pay. Then assign money to expenses due before your next payday. What remains is the amount you can decide how to use, while keeping your savings goal in view.</p></div>
+    <div class="content-note"><span class="note-icon">✦</span><h3>One helpful habit</h3><p>Check your upcoming bill dates before assigning flexible spending. A bill due tomorrow needs a different plan from one due after your next payday.</p></div>
+  </section>
+
+  <section class="faq-section">
+    <div class="section-heading"><span class="eyebrow">COMMON QUESTIONS</span><h2>Paycheck budgeting FAQs</h2></div>
+    <details><summary>What is a paycheck budget?</summary><p>A paycheck budget is a plan for assigning the money from one pay period to bills, essentials, savings and flexible spending before the next payday.</p></details>
+    <details><summary>Should I enter gross pay or take-home pay?</summary><p>Use take-home pay: the amount deposited or paid to you after taxes and other payroll deductions. This makes the budget more realistic.</p></details>
+    <details><summary>How do I budget if I get paid every two weeks?</summary><p>Enter the amount you normally receive every two weeks and choose “Every 2 weeks”. Plan costs that need to be covered before your next paycheck arrives.</p></details>
+    <details><summary>Does this calculator connect to my bank?</summary><p>No. It does not connect to bank accounts, request credentials or access financial accounts. Your entries stay in your browser on this device.</p></details>
+    <details><summary>Is this financial advice?</summary><p>No. This calculator is an educational budgeting aid. It does not provide financial, tax, legal or investment advice.</p></details>
+  </section>
+</main>
+<footer class="site-footer">
+  <a class="brand" href="index.html"><span class="brand-mark">P</span><span>Paycheck<span class="brand-light">Planner</span></span></a>
+  <p>Simple tools for clearer everyday money decisions.</p>
+  <div class="footer-links"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a><a href="contact.html">Contact</a><a href="guides.html">Guides</a></div>
+  <small>© <span id="year"></span> Paycheck Planner. All rights reserved.</small>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
